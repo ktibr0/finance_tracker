@@ -11,7 +11,7 @@ Telegram bot for tracking expenses with AI-powered categorization and visualizat
 ## Features
 
 - ✍️ **Easy expense tracking** - Just send a message like "500 rubles for coffee"
-- 🎤 **Voice input** - Send voice messages and the bot will transcribe them
+- 🎤 **Voice input** - Send voice messages and the bot will transcribe them using a local transcription service
 - 🤖 **AI categorization** - Automatically categorizes expenses using Ollama
 - 📊 **Statistics** - Daily, weekly, monthly reports with detailed breakdowns
 - 📈 **Charts** - Bar charts, line graphs, and pie charts for visual analysis
@@ -39,7 +39,7 @@ Telegram bot for tracking expenses with AI-powered categorization and visualizat
 - Python 3.11+
 - Docker and Docker Compose
 - Ollama instance with `qwen3.5:9b` model (or compatible)
-- Transcription service (optional) for voice messages
+- **Transcription service** (optional) - a local network service for voice-to-text transcription. The service URL is configured via `TRANSCRIPTION_SERVICE_URL` in `.env`. If not configured, voice input will be disabled.
 
 ## Installation
 
@@ -82,12 +82,14 @@ Telegram bot for tracking expenses with AI-powered categorization and visualizat
 │  Telegram   │────▶│   aiogram    │────▶│  SQLAlchemy  │
 │     Bot     │     │   (async)    │     │   (async)   │
 └─────────────┘     └──────────────┘     └─────────────┘
-                           │
-                           ▼
-                    ┌──────────────┐
-                    │  Ollama AI   │
-                    │  (Categorize)│
-                    └──────────────┘
+       │                    │
+       │ voice              │ text
+       ▼                    ▼
+┌──────────────┐     ┌──────────────┐
+│ Transcription│     │  Ollama AI   │
+│  Service     │     │  (Categorize)│
+│ (local net)  │     └──────────────┘
+└──────────────┘
 ```
 
 ## Technology Stack
@@ -126,7 +128,7 @@ Telegram бот для учета расходов с AI-категоризац�
 ## Возможности
 
 - ✍️ **Простой учет расходов** — просто отправьте сообщение типа "500 рублей на кофе"
-- 🎤 **Голосовой ввод** — отправляйте голосовые сообщения, бот их распознает
+- 🎤 **Голосовой ввод** — отправляйте голосовые сообщения, бот распознает их через локальный сервис транскрибации
 - 🤖 **AI-категоризация** — автоматическая категоризация расходов через Ollama
 - 📊 **Статистика** — ежедневные, еженедельные, ежемесячные отчеты
 - 📈 **Графики** — гистограммы, линейные графики, круговые диаграммы
@@ -154,7 +156,7 @@ Telegram бот для учета расходов с AI-категоризац�
 - Python 3.11+
 - Docker и Docker Compose
 - Ollama с моделью `qwen3.5:9b` (или совместимая)
-- Сервис транскрибации (опционально) для голосовых сообщений
+- **Сервис транскрибации** (опционально) — локальный сетевой сервис для распознавания речи. URL сервиса настраивается через переменную `TRANSCRIPTION_SERVICE_URL` в `.env`. Если не настроен, голосовой ввод будет недоступен.
 
 ## Установка
 
@@ -197,12 +199,14 @@ Telegram бот для учета расходов с AI-категоризац�
 │  Telegram   │────▶│   aiogram    │────▶│  SQLAlchemy  │
 │     Bot     │     │   (async)    │     │   (async)   │
 └─────────────┘     └──────────────┘     └─────────────┘
-                           │
-                           ▼
-                    ┌──────────────┐
-                    │  Ollama AI   │
-                    │(Категоризация)│
-                    └──────────────┘
+       │                    │
+       │ голос              │ текст
+       ▼                    ▼
+┌──────────────┐     ┌──────────────┐
+│Транскрибация │     │  Ollama AI   │
+│  Сервис      │     │(Категоризация)│
+│ (лок. сеть)  │     └──────────────┘
+└──────────────┘
 ```
 
 ## Технологии
