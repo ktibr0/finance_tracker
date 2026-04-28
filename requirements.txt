@@ -9,3 +9,4 @@ pydantic
 pydantic-settings
 matplotlib
 reportlab
+apscheduler~=3.10
